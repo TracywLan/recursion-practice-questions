@@ -69,20 +69,40 @@ function fibonacci(num, n1=1, n2=1, fib=0) {
 //   return fibonacci(num - 1) + fibonacci(num - 2);
 // }
 
-function coinFlips() {
+function coinFlips(int) {
   // This function returns an array of all possible outcomes from flipping a coin N times.
   // Input type: Integer
   // For example, coinFlips(2) would return the following:
   // ["HH", "HT", "TH", "TT"]
   // H stands for Heads and T stands for tails
   // Represent the two outcomes of each flip as "H" or "T"
+  if (int === 1) {
+    return ['H', 'T'];
+  }
+  const previous = coinFlips(int - 1);
+  return [...previous.map((flip) => flip + 'H'), ...previous.map((flip)=> flip + 'T')]
 }
 
-function letterCombinations() {
+function letterCombinations(arr) {
   // This function returns an array of all combinations of the given letters
   // Input type: Array of single characters
   // For example, letterCombinations(["a","b","c"]) would return the following:
   // ["a","b","c","ab","ac","ba","bc","ca","cb","abc","acb","bac","bca","cab","cba"]
+  let results = [];
+  if (arr.length === 1) return arr
+
+  for (let i = 0; i < arr.length; i++) {
+    let current = arr[i];
+    let remaining = arr.filter((_, idx) => idx != i);
+    let smallerPerm = letterCombinations(remaining);
+    results.push(current);
+
+    smallerPerm.forEach(perm => {
+      results.push(arr[i] + perm)
+    });
+
+  }
+  return results;
 }
 
 module.exports = {
